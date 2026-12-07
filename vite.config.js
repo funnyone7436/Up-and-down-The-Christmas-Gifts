@@ -16,5 +16,9 @@ export default defineConfig({
   build: {
     // Since you aren't shrinking the 51MB image, this prevents build warnings
     chunkSizeWarningLimit: 2000, 
-  }
+  },
+  server: {
+    host: true,
+    port: 42703,
+  },
 })

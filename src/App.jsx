@@ -30,6 +30,7 @@ export default function App() {
 
   // Use 0 motion once game ends to stop animations/scoring
   const activeMotion = isGameActive ? motionValue : 0
+  const isSmallScreen = typeof window !== 'undefined' && window.innerWidth < 768
 
 	const handleVoiceCommand = useCallback((command) => {
 	  console.log(`🚀 VOICE TRIGGER: Moving SantaCar ${command.toUpperCase()}!`);
@@ -48,8 +49,8 @@ export default function App() {
 	}, []);
 
   return (
-    <>
-      <Leva collapsed={true} />
+    <div style={{ width: '100vw', height: '100dvh', minHeight: '100%', position: 'relative', touchAction: 'none' }}>
+      <Leva collapsed={true} hidden={isSmallScreen} />
       
       {/* UI receives the motion value for scoring */}
       <AppUI motionValue={activeMotion} isGameActive={isGameActive}/>
@@ -103,6 +104,6 @@ export default function App() {
           <SnowEffect motionValue={activeMotion} />
         </Suspense>
       </Canvas>
-    </>
+    </div>
   )
 }
